@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A zero local dimension gives an empty index type and trace zero. At zero modes the index set has one element, and trace one forces the scalar matrix [1].",
+      "clause": "complex-density",
+      "conclusion": "Together with nuclear-norm equality, these premises require the existence of the specified pure-state representative of that matrix.",
+      "definitions": "The product index is a family assigning a Fin value to each mode. In the standard product basis it indexes both rows and columns of an operator on the complex tensor space.",
+      "dependencies": "Section 2 specifies the complex product space and section 4 defines density matrices. Mathlib supplies the finite index and matrix predicates.",
+      "hypotheses": "Matrix.PosSemidef and trace equal to one are separate assumptions on the same matrix. Positive semidefiniteness includes the Hermitian condition used in section 4.",
+      "nonvacuity": "For each positive shape the projector onto a unit product basis tensor is positive semidefinite and has trace one.",
+      "quantifiers": "The mode count, all local dimensions, and every complex matrix on the resulting product of indices are universally quantified.",
+      "scope_and_credit": "The complex trace-one density domain follows Derksen, Friedland, Lim and Wang. The extra natural-number cases in Lean are vacuous or scalar.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero-size factor gives no coefficients when modes are present. At zero modes both tuples and the combined tuple are the unique empty index.",
+      "clause": "density-tensor",
+      "conclusion": "The density tensor retains all row and column modes. Its coefficient at a pair of multi-indices equals the corresponding matrix entry.",
+      "definitions": "The first copy of Fin d supplies row coordinates and the second supplies column coordinates. Sum.elim repeats the local dimensions in each copy.",
+      "dependencies": "The matrix-to-tensor identification in section 4 around (4.1) is implemented by Sum.inl and Sum.inr.",
+      "hypotheses": "The identification uses the shape alone. The theorem applies it to a matrix satisfying positive semidefiniteness and trace one.",
+      "nonvacuity": "In every positive shape each combined coefficient has one row and one column address, and every matrix entry occurs.",
+      "quantifiers": "The coefficient rule holds for every combined index, whose components specify one row tuple and one column tuple.",
+      "scope_and_credit": "The paper uses the density tensor of shape (n,n) in (6.4). Lean applies the nuclear norm to those same separate modes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero tensor has a zero-cost decomposition with one zero term in the positive-mode domain. The empty tensor product in Lean has the scalar norm.",
+      "clause": "nuclear-norm",
+      "conclusion": "The basis equivalence recovers the tensor represented by the given coefficient array, so the same norm applies to both the pure and density tensor shapes.",
+      "definitions": "The projective norm takes the infimum of the sum of products of Euclidean factor norms. The attained minimum in (2.3) has that same value.",
+      "dependencies": "Equation (2.3) supplies the decomposition cost. Mathlib supplies the projective norm and Basis.piTensorProduct with Euclidean factor bases.",
+      "hypotheses": "Each local space carries its Euclidean norm. The formula permits arbitrary complex factors and a positive finite number of terms.",
+      "nonvacuity": "Each tensor in a positive finite shape is a finite sum of scaled product basis tensors, which gives a decomposition of finite cost.",
+      "quantifiers": "The definition ranges over all finite product decompositions, with one local complex vector per mode for each summand.",
+      "scope_and_credit": "The source uses complex factors for the density tensor and for the pure-state maximum. The frozen target uses this definition in both places.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vanishing local size leaves an empty unit sphere and prevents trace one. At zero modes the scalar unit sphere has nuclear norm one throughout.",
+      "clause": "pure-state-maximum",
+      "conclusion": "The value alpha occurs squared in the premise and as the nuclear norm to be attained by the unit witness.",
+      "definitions": "The compact unit sphere in each positive finite shape gives an attained maximum of the continuous nuclear norm, equal to the real supremum.",
+      "dependencies": "The source defines alpha in (2.7). Finite-dimensional compactness and continuity of the projective norm justify the supremum.",
+      "hypotheses": "The unit constraint is for the Hilbert–Schmidt norm of the coefficients, expressed by the Lean norm of WithLp.toLp 2 t.",
+      "nonvacuity": "A standard product basis tensor of each positive shape has Euclidean and nuclear norms one, so the set is nonempty and alpha is positive.",
+      "quantifiers": "The maximum ranges over all tensors of the same local shape with Euclidean norm one. The Lean set records the real nuclear-norm value of each.",
+      "scope_and_credit": "Alpha takes the original shape n as its argument. The larger shape (n,n) is used for the density tensor norm.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero-size mode precludes trace one. For the scalar density at zero modes, the norm of the trace-one density and alpha both equal one.",
+      "clause": "equality-premise",
+      "conclusion": "Lean carries equality as the last premise before the existential conclusion, matching the direction of the conjecture following Lemma 6.2.",
+      "definitions": "The nuclear norm is evaluated on the density tensor of shape (n,n), while alpha comes from unit vectors of shape n.",
+      "dependencies": "The reformulation uses (6.4), Lemma 4.1, (2.7), and the base-two logarithm on positive real numbers.",
+      "hypotheses": "Lemma 4.1 and trace one give a positive density norm, and alpha is positive on the source domain. The logarithm law and injectivity give the squared form of (6.4) at equality.",
+      "nonvacuity": "For every positive shape, Lemma 6.2 gives an equality example from a pure-state maximizer, which exists by compactness.",
+      "quantifiers": "After selection of all dimensions and the matrix, the equality is a conditional premise on that matrix and the constant for its shape.",
+      "scope_and_credit": "Lemma 6.2 establishes the bound and the pure-state sufficient direction. The same authors propose the implication reviewed here on page 13.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero modes the trace-one matrix is [1] with witness the unit scalar 1. A zero local dimension makes the density hypotheses impossible.",
+      "clause": "pure-maximizer",
+      "conclusion": "The conjectured witness induces a rank-one pure density, as expressed by the two norm equations and the conjugate outer-product identity.",
+      "definitions": "The matrix vecMulVec t (star t) has entries t_i times the complex conjugate of t_j, giving the pure density tt* in the product basis.",
+      "dependencies": "Section 4 gives pure densities by conjugate outer products. Lemma 2.1, Theorem 2.2 and Corollary 6.1 identify maximum entanglement, with the one-mode case immediate.",
+      "hypotheses": "The same t must have Euclidean norm one and nuclear norm alpha, and its outer product must equal the same positive semidefinite trace-one matrix A.",
+      "nonvacuity": "The unit maximum is attained in each positive shape. The outer product of a maximizer gives a pure density attaining equality by Lemma 6.2.",
+      "quantifiers": "For each matrix satisfying the premises there must exist one complex coefficient vector t of the original shape witnessing all three conjuncts.",
+      "scope_and_credit": "The existential implication is the four authors’ conjecture on page 13. The fixed TrureTuring result refutes it for local dimensions (2, 4).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "492fd0b8b4f4304150c844a79193f93875885a2a68e9b217d6ecac1a77d18f4e",
+  "repository": "lean4human/L4H-20261209-174649-7645-DFLWDensityTensorNuclearNormEquality",
+  "reviewer_operation": "site-review-mE1FeLB3hTUhMD_QWFAw2KuiavTwpFcoRArH-ioFcxE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and the conjecture following Lemma 6.2 specify all complex local shapes, the density hypotheses, the separated-mode nuclear norm and its pure-state maximum, equality in (6.4), and the unit maximizer inducing the matrix. All six clauses are anchored in the frozen README and Target. Lean adds vacuous zero-size cases and the true scalar zero-mode case.",
+  "source_digest": "22d36d9eecdc6498a9c1affd83ece03e665afdd9b135294b95d057f6068dfd1d",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "该猜想考察达到张量核范数上界的密度是否必为纯态，并由最大纠缠的单位张量诱导。"
         }
       },
+      "review": {
+        "boundary_cases": "Any zero local dimension makes trace one impossible. At zero modes the scalar density [1] has unit maximizer 1 and gives the required outer product.",
+        "correspondence": {
+          "conclusion": "There exists a unit tensor of the original shape attaining alpha whose conjugate outer product is the given matrix.",
+          "correspondence": "Standard Euclidean product bases identify the coefficients. The finite-decomposition cost gives the projective norm, compactness identifies the maximum with the supremum, and positivity gives the equivalent logarithmic equality.",
+          "definitions": "Section 2 defines the complex projective cost and alpha in (2.3) and (2.7). Section 4 keeps the row and column modes separate in the density tensor and identifies pure densities with conjugate outer products.",
+          "hypotheses": "Every complex matrix of the chosen local shape is tested under positive semidefiniteness, trace one, and equality of the density tensor nuclear norm to alpha squared.",
+          "reviewer": "site-review-mE1FeLB3hTUhMD_QWFAw2KuiavTwpFcoRArH-ioFcxE",
+          "scope": "This is the converse conjectured on page 13. The source proves the pure-state sufficient direction in Lemma 6.2, and the fixed TrureTuring declaration refutes the conjecture.",
+          "source_statement": "The unnumbered conjecture after Lemma 6.2 on page 13 of arXiv:1705.07160v1 asks whether equality in (6.4) implies a pure density induced by a maximally entangled state."
+        },
+        "dependencies": "The comparison uses (2.3), (2.7), the density and pure-state definitions in section 4, positivity from Lemma 4.1 and the equality bound and surrounding discussion in section 6.",
+        "domains": "The paper uses positive mode count and positive local dimensions over the complex numbers. Fin d and Fin (n j) encode the modes and coordinate ranges in Lean.",
+        "evidence": {
+          "audit_sha256": "b9c8eeaa137c8250a7c9abe351ea79b483cdfa153a1b024f7848b52466c7e310",
+          "owner_pull_request": 1,
+          "proposal_sha256": "492fd0b8b4f4304150c844a79193f93875885a2a68e9b217d6ecac1a77d18f4e"
+        },
+        "nonvacuity": "Every positive shape has a nonempty compact unit sphere and an attained nuclear maximum. Lemma 6.2 gives a positive trace-one equality density from each maximizer.",
+        "preparer": "site-publication-8aa8c79b95105e279e5d95c258033ffea3b3ba30",
+        "reviewer": "site-review-mE1FeLB3hTUhMD_QWFAw2KuiavTwpFcoRArH-ioFcxE",
+        "source_sha256": "22d36d9eecdc6498a9c1affd83ece03e665afdd9b135294b95d057f6068dfd1d",
+        "target_digest": "3fae9394b54c1197198f588d8551129ef2cbd25e39c7022ed17d761d93d407ae"
+      },
       "source": {
         "authors": [
           "Harm Derksen",
@@ -37,7 +61,7 @@
         "revision": "8aa8c79b95105e279e5d95c258033ffea3b3ba30",
         "sha256": "22d36d9eecdc6498a9c1affd83ece03e665afdd9b135294b95d057f6068dfd1d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3fae9394b54c1197198f588d8551129ef2cbd25e39c7022ed17d761d93d407ae"
     }
   }
