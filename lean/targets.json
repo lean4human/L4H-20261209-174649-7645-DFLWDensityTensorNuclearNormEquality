@@ -9,5 +9,36 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-174649-7645-DFLWDensityTensorNuclearNormEquality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $d,n_1,\\ldots,n_d$ be positive integers, write $\\mathbf n=(n_1,\\ldots,n_d)$, and put $H_{\\mathbf n}=\\bigotimes_{j=1}^d\\mathbb C^{n_j}$. Let $A$ be a positive semidefinite matrix of trace $1$ on $H_{\\mathbf n}$ and let $\\mathcal A$ be its associated $2d$-mode density tensor. Write $\\|\\cdot\\|_1$ for the complex tensor nuclear norm and set\n$$\n\\alpha(\\mathbf n,\\mathbb C)=\\max_{\\substack{t\\in H_{\\mathbf n}\\\\\\|t\\|_2=1}}\\|t\\|_1.\n$$\n\nIs it true that, for every such choice of $d$, $\\mathbf n$ and $A$, equality $\\|\\mathcal A\\|_1=\\alpha(\\mathbf n,\\mathbb C)^2$ implies that there is a tensor $t\\in H_{\\mathbf n}$ with\n$$\n\\|t\\|_2=1,\\qquad \\|t\\|_1=\\alpha(\\mathbf n,\\mathbb C),\\qquad A=tt^*?\n$$",
+          "title": "Derksen–Friedland–Lim–Wang conjecture on equality in the density tensor nuclear norm bound",
+          "value": "The conjecture asks whether every density that maximizes the tensor nuclear norm is pure and comes from a maximally entangled unit tensor."
+        },
+        "zh": {
+          "statement": "设 $d,n_1,\\ldots,n_d$ 为正整数，记 $\\mathbf n=(n_1,\\ldots,n_d)$，并令 $H_{\\mathbf n}=\\bigotimes_{j=1}^d\\mathbb C^{n_j}$。设 $A$ 为 $H_{\\mathbf n}$ 上迹为 $1$ 的半正定矩阵，$\\mathcal A$ 为与它对应的 $2d$ 模密度张量。以 $\\|\\cdot\\|_1$ 表示复张量核范数，并记\n$$\n\\alpha(\\mathbf n,\\mathbb C)=\\max_{\\substack{t\\in H_{\\mathbf n}\\\\\\|t\\|_2=1}}\\|t\\|_1.\n$$\n\n是否对每一组这样的 $d$、$\\mathbf n$ 和 $A$，只要 $\\|\\mathcal A\\|_1=\\alpha(\\mathbf n,\\mathbb C)^2$，就存在 $t\\in H_{\\mathbf n}$ 使得\n$$\n\\|t\\|_2=1,\\qquad \\|t\\|_1=\\alpha(\\mathbf n,\\mathbb C),\\qquad A=tt^*?\n$$",
+          "title": "Derksen–Friedland–Lim–Wang 的密度张量核范数上界等号猜想",
+          "value": "该猜想考察达到张量核范数上界的密度是否必为纯态，并由最大纠缠的单位张量诱导。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Harm Derksen",
+          "Shmuel Friedland",
+          "Lek-Heng Lim",
+          "Li Wang"
+        ],
+        "locator": "arXiv:1705.07160v1, §6, printed and PDF p. 13, the unnumbered conjecture immediately after the proof of Lemma 6.2, beginning “We conjecture that equality in (6.4) implies”. The bound (6.4) is on p. 12.",
+        "path": "README.md",
+        "prior_credit": "Derksen, Friedland, Lim and Wang prove the bound and its pure-state sufficient condition in Lemma 6.2 and conjecture the converse immediately after the proof. The cited TrureTuring result refutes the converse in the bipartite complex shape (2, 4).",
+        "revision": "8aa8c79b95105e279e5d95c258033ffea3b3ba30",
+        "sha256": "22d36d9eecdc6498a9c1affd83ece03e665afdd9b135294b95d057f6068dfd1d"
+      },
+      "state": "preparing",
+      "target_digest": "3fae9394b54c1197198f588d8551129ef2cbd25e39c7022ed17d761d93d407ae"
+    }
+  }
 }
