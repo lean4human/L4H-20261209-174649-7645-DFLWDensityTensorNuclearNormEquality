@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d,n_1,\\ldots,n_d$ be positive integers, write $\\mathbf n=(n_1,\\ldots,n_d)$, and put $H_{\\mathbf n}=\\bigotimes_{j=1}^d\\mathbb C^{n_j}$. Let $A$ be a positive semidefinite matrix of trace $1$ on $H_{\\mathbf n}$",
+      "id": "complex-density",
+      "lean_fragment": "∀ (d : ℕ) (n : Fin d → ℕ)\n    (a : Matrix ((j : Fin d) → Fin (n j)) ((j : Fin d) → Fin (n j)) ℂ),\n    a.PosSemidef → a.trace = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathcal A_{i_1,\\ldots,i_d,j_1,\\ldots,j_d}=A_{(i_1,\\ldots,i_d),(j_1,\\ldots,j_d)}.",
+      "id": "density-tensor",
+      "lean_fragment": "((j : Fin d ⊕ Fin d) → Fin (Sum.elim n n j)) → ℂ :=\n  fun i => a (fun j => i (Sum.inl j)) (fun j => i (Sum.inr j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\|X\\|_1=\\min\\left\\{\\sum_{a=1}^r\\prod_{j=1}^k\\|x_{a,j}\\|_2\\;\\middle|\\;\nX=\\sum_{a=1}^r\\bigotimes_{j=1}^k x_{a,j},\\quad x_{a,j}\\in\\mathbb C^{m_j},\\quad r\\ge 1\\right\\}.",
+      "id": "nuclear-norm",
+      "lean_fragment": "‖(Basis.piTensorProduct (fun j => PiLp.basisFun 2 ℂ (Fin (m j)))).equivFun.symm t‖",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\alpha(\\mathbf n,\\mathbb C)=\\max_{\\substack{t\\in H_{\\mathbf n}\\\\\\|t\\|_2=1}}\\|t\\|_1.",
+      "id": "pure-state-maximum",
+      "lean_fragment": "sSup {s : ℝ | ∃ t : ((j : κ) → Fin (m j)) → ℂ,\n    ‖WithLp.toLp 2 t‖ = 1 ∧ s = DensityTensorNuclearNormEquality.nuclearNorm m t}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "equality $\\|\\mathcal A\\|_1=\\alpha(\\mathbf n,\\mathbb C)^2$ implies",
+      "id": "equality-premise",
+      "lean_fragment": "nuclearNorm (Sum.elim n n) (densityTensor a) = alpha n ^ 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\|t\\|_2=1,\\qquad \\|t\\|_1=\\alpha(\\mathbf n,\\mathbb C),\\qquad A=tt^*?",
+      "id": "pure-maximizer",
+      "lean_fragment": "∃ t : ((j : Fin d) → Fin (n j)) → ℂ,\n      ‖WithLp.toLp 2 t‖ = 1 ∧ nuclearNorm n t = alpha n ∧ a = vecMulVec t (star t)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8aa8c79b95105e279e5d95c258033ffea3b3ba30",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the conjectured converse for every complex local shape and density. Equality would imply that one unit vector attains the pure-state maximum and induces the given matrix.",
+      "credit": "Harm Derksen, Shmuel Friedland, Lek-Heng Lim and Li Wang proved the bound and its pure-state sufficient condition and conjectured the converse in arXiv:1705.07160v1. TrureTuring supplied the cited formal refutation at local dimensions (2, 4).",
+      "motivation": "Lemma 6.2 bounds the density tensor nuclear norm using the largest nuclear norm attainable on unit pure tensors. Its equality cases ask what can be inferred about the structure of a density attaining that bound.",
+      "statement": "Let $d,n_1,\\ldots,n_d$ be positive integers, write $\\mathbf n=(n_1,\\ldots,n_d)$, and put $H_{\\mathbf n}=\\bigotimes_{j=1}^d\\mathbb C^{n_j}$. Let $A$ be a positive semidefinite matrix of trace $1$ on $H_{\\mathbf n}$ and let $\\mathcal A$ be its associated $2d$-mode density tensor. Write $\\|\\cdot\\|_1$ for the complex tensor nuclear norm and set\n$$\n\\alpha(\\mathbf n,\\mathbb C)=\\max_{\\substack{t\\in H_{\\mathbf n}\\\\\\|t\\|_2=1}}\\|t\\|_1.\n$$\n\nIs it true that, for every such choice of $d$, $\\mathbf n$ and $A$, equality $\\|\\mathcal A\\|_1=\\alpha(\\mathbf n,\\mathbb C)^2$ implies that there is a tensor $t\\in H_{\\mathbf n}$ with\n$$\n\\|t\\|_2=1,\\qquad \\|t\\|_1=\\alpha(\\mathbf n,\\mathbb C),\\qquad A=tt^*?\n$$",
+      "title": "Derksen–Friedland–Lim–Wang conjecture on equality in the density tensor nuclear norm bound"
+    },
+    "zh": {
+      "contribution": "目标量化每组复局部维数及其密度矩阵。等号成立时，猜想要求存在达到纯态核范数极值的同一个单位向量，并由它诱导该矩阵。",
+      "credit": "Harm Derksen、Shmuel Friedland、Lek-Heng Lim 和 Li Wang 在 arXiv:1705.07160v1 证明上界及纯态取等的充分条件，并提出逆命题。所引 TrureTuring 声明在局部维数 (2, 4) 下形式化否证该猜想。",
+      "motivation": "Lemma 6.2 用单位纯态张量的最大核范数控制密度张量的核范数。取等情形涉及能否从达到此上界推知密度的纯态结构。",
+      "statement": "设 $d,n_1,\\ldots,n_d$ 为正整数，记 $\\mathbf n=(n_1,\\ldots,n_d)$，并令 $H_{\\mathbf n}=\\bigotimes_{j=1}^d\\mathbb C^{n_j}$。设 $A$ 为 $H_{\\mathbf n}$ 上迹为 $1$ 的半正定矩阵，$\\mathcal A$ 为与它对应的 $2d$ 模密度张量。以 $\\|\\cdot\\|_1$ 表示复张量核范数，并记\n$$\n\\alpha(\\mathbf n,\\mathbb C)=\\max_{\\substack{t\\in H_{\\mathbf n}\\\\\\|t\\|_2=1}}\\|t\\|_1.\n$$\n\n是否对每一组这样的 $d$、$\\mathbf n$ 和 $A$，只要 $\\|\\mathcal A\\|_1=\\alpha(\\mathbf n,\\mathbb C)^2$，就存在 $t\\in H_{\\mathbf n}$ 使得\n$$\n\\|t\\|_2=1,\\qquad \\|t\\|_1=\\alpha(\\mathbf n,\\mathbb C),\\qquad A=tt^*?\n$$",
+      "title": "Derksen–Friedland–Lim–Wang 的密度张量核范数上界等号猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-174649-7645-DFLWDensityTensorNuclearNormEquality",
+  "review_scope": {
+    "boundary_cases": "Any zero local dimension makes trace one impossible. At zero modes the scalar density [1] has unit maximizer 1 and gives the required outer product.",
+    "correspondence": {
+      "conclusion": "There exists a unit tensor of the original shape attaining alpha whose conjugate outer product is the given matrix.",
+      "correspondence": "Standard Euclidean product bases identify the coefficients. The finite-decomposition cost gives the projective norm, compactness identifies the maximum with the supremum, and positivity gives the equivalent logarithmic equality.",
+      "definitions": "Section 2 defines the complex projective cost and alpha in (2.3) and (2.7). Section 4 keeps the row and column modes separate in the density tensor and identifies pure densities with conjugate outer products.",
+      "hypotheses": "Every complex matrix of the chosen local shape is tested under positive semidefiniteness, trace one, and equality of the density tensor nuclear norm to alpha squared.",
+      "reviewer": "site-review-mE1FeLB3hTUhMD_QWFAw2KuiavTwpFcoRArH-ioFcxE",
+      "scope": "This is the converse conjectured on page 13. The source proves the pure-state sufficient direction in Lemma 6.2, and the fixed TrureTuring declaration refutes the conjecture.",
+      "source_statement": "The unnumbered conjecture after Lemma 6.2 on page 13 of arXiv:1705.07160v1 asks whether equality in (6.4) implies a pure density induced by a maximally entangled state."
+    },
+    "dependencies": "The comparison uses (2.3), (2.7), the density and pure-state definitions in section 4, positivity from Lemma 4.1 and the equality bound and surrounding discussion in section 6.",
+    "domains": "The paper uses positive mode count and positive local dimensions over the complex numbers. Fin d and Fin (n j) encode the modes and coordinate ranges in Lean.",
+    "nonvacuity": "Every positive shape has a nonempty compact unit sphere and an attained nuclear maximum. Lemma 6.2 gives a positive trace-one equality density from each maximizer.",
+    "preparer": "site-publication-8aa8c79b95105e279e5d95c258033ffea3b3ba30",
+    "reviewer": "site-review-mE1FeLB3hTUhMD_QWFAw2KuiavTwpFcoRArH-ioFcxE",
+    "source_sha256": "22d36d9eecdc6498a9c1affd83ece03e665afdd9b135294b95d057f6068dfd1d",
+    "target_digest": "3fae9394b54c1197198f588d8551129ef2cbd25e39c7022ed17d761d93d407ae"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Harm Derksen",
+      "Shmuel Friedland",
+      "Lek-Heng Lim",
+      "Li Wang"
+    ],
+    "locator": "arXiv:1705.07160v1, §6, printed and PDF p. 13, the unnumbered conjecture immediately after the proof of Lemma 6.2, beginning “We conjecture that equality in (6.4) implies”. The bound (6.4) is on p. 12.",
+    "path": "README.md",
+    "prior_credit": "Derksen, Friedland, Lim and Wang prove the bound and its pure-state sufficient condition in Lemma 6.2 and conjecture the converse immediately after the proof. The cited TrureTuring result refutes the converse in the bipartite complex shape (2, 4).",
+    "revision": "8aa8c79b95105e279e5d95c258033ffea3b3ba30",
+    "sha256": "22d36d9eecdc6498a9c1affd83ece03e665afdd9b135294b95d057f6068dfd1d"
+  },
+  "source_digest": "22d36d9eecdc6498a9c1affd83ece03e665afdd9b135294b95d057f6068dfd1d",
+  "sources": {
+    "README.md": {
+      "sha256": "22d36d9eecdc6498a9c1affd83ece03e665afdd9b135294b95d057f6068dfd1d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder TensorProduct\nopen Matrix\n\n/-- The complex projective tensor norm in the standard Euclidean bases. -/\nnoncomputable def DensityTensorNuclearNormEquality.nuclearNorm {κ : Type*} [Fintype κ] (m : κ → ℕ)\n    (t : ((j : κ) → Fin (m j)) → ℂ) : ℝ := by\n  classical\n  exact ‖(Basis.piTensorProduct (fun j => PiLp.basisFun 2 ℂ (Fin (m j)))).equivFun.symm t‖\n\n/-- The supremum of the nuclear norm over Euclidean unit tensors. -/\nnoncomputable def DensityTensorNuclearNormEquality.alpha {κ : Type*} [Fintype κ] (m : κ → ℕ) : ℝ := by\n  classical\n  exact sSup {s : ℝ | ∃ t : ((j : κ) → Fin (m j)) → ℂ,\n    ‖WithLp.toLp 2 t‖ = 1 ∧ s = DensityTensorNuclearNormEquality.nuclearNorm m t}\n\n/-- The coefficient tensor with separate row-side and column-side modes. -/\ndef DensityTensorNuclearNormEquality.densityTensor {d : ℕ} {n : Fin d → ℕ}\n    (a : Matrix ((j : Fin d) → Fin (n j)) ((j : Fin d) → Fin (n j)) ℂ) :\n    ((j : Fin d ⊕ Fin d) → Fin (Sum.elim n n j)) → ℂ :=\n  fun i => a (fun j => i (Sum.inl j)) (fun j => i (Sum.inr j))\n\nopen DensityTensorNuclearNormEquality\n\n/-- arXiv:1705.07160v1, the conjectured converse to the equality case of Lemma 6.2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (n : Fin d → ℕ)\n    (a : Matrix ((j : Fin d) → Fin (n j)) ((j : Fin d) → Fin (n j)) ℂ),\n    a.PosSemidef → a.trace = 1 →\n    nuclearNorm (Sum.elim n n) (densityTensor a) = alpha n ^ 2 →\n    ∃ t : ((j : Fin d) → Fin (n j)) → ℂ,\n      ‖WithLp.toLp 2 t‖ = 1 ∧ nuclearNorm n t = alpha n ∧ a = vecMulVec t (star t)\n",
+    "state": "preparing",
+    "target_digest": "3fae9394b54c1197198f588d8551129ef2cbd25e39c7022ed17d761d93d407ae"
+  },
+  "target_id": "proposition"
+}
